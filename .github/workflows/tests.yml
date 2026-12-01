@@ -1,0 +1,40 @@
+# GitHub Actions workflow: runs the unit tests and sends the coverage report to Coveralls.
+name: Tests
+
+# Run on every push to any branch, on pull requests, and manually from the Actions tab.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Get the repository code.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Install Node.js (same major version as the course instructions) and cache npm packages.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # Install the exact package versions from package-lock.json.
+      - name: Install dependencies
+        run: npm ci
+
+      # Run Jest; the results and a coverage table are printed in the Actions log.
+      - name: Run unit tests with coverage
+        run: npm run test:coverage
+
+      # Upload coverage/lcov.info to Coveralls. GITHUB_TOKEN is provided by GitHub automatically,
+      # so no token is stored in the repository. Runs even if tests fail, so coverage is still reported.
+      - name: Send coverage to Coveralls
+        if: ${{ !cancelled() }}
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
