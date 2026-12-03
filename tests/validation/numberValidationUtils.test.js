@@ -1,6 +1,4 @@
 // Unit tests for isNumber() and inRange() in src/validation/numberValidationUtils.js.
-// DingDong uses them to check job prices and offers (a real number within limits)
-// and review ratings (1 to 5 stars).
 
 import { describe, test, expect } from "@jest/globals";
 import { isNumber, inRange } from "../../src/validation/numberValidationUtils.js";
@@ -17,7 +15,7 @@ describe("isNumber", () => {
     expect(isNumber(value)).toBe(true);
   });
 
-  // Values that can arrive from a form or JSON body but are not numbers.
+  // Checks that values that are not numbers are rejected.
   test.each([
     ["NaN", NaN],
     ["a numeric string", "120"],
@@ -32,13 +30,12 @@ describe("isNumber", () => {
     expect(isNumber(value)).toBe(false);
   });
 
-  // Result of a failed conversion, e.g. Number("abc") from a form field.
+  // Checks that NaN is rejected.
   test("returns false for the result of a failed conversion", () => {
     expect(isNumber(Number("abc"))).toBe(false);
   });
 
-  // Infinity is of type number. The library has a separate isFiniteNumber() for
-  // rejecting it, so isNumber() is expected to accept it.
+  // Checks that Infinity is accepted as a number.
   test("returns true for Infinity (use isFiniteNumber to reject it)", () => {
     expect(isNumber(Infinity)).toBe(true);
     expect(isNumber(-Infinity)).toBe(true);
@@ -46,7 +43,7 @@ describe("isNumber", () => {
 });
 
 describe("inRange", () => {
-  // Review ratings must be between 1 and 5 stars, both ends included.
+  // Checks values inside, on and outside the limits of the range 1 to 5.
   test("accepts the lower limit", () => {
     expect(inRange(1, 1, 5)).toBe(true);
   });
@@ -67,7 +64,7 @@ describe("inRange", () => {
     expect(inRange(6, 1, 5)).toBe(false);
   });
 
-  // Decimal values, e.g. a price between 5 € and 10 000 €.
+  // Checks decimal values.
   test("works with decimal values", () => {
     expect(inRange(4.99, 5, 10000)).toBe(false);
     expect(inRange(5.01, 5, 10000)).toBe(true);
@@ -79,13 +76,13 @@ describe("inRange", () => {
     expect(inRange(0, -10, -1)).toBe(false);
   });
 
-  // A range of a single value.
+  // Checks a range where min equals max.
   test("accepts the value when min and max are equal", () => {
     expect(inRange(3, 3, 3)).toBe(true);
     expect(inRange(4, 3, 3)).toBe(false);
   });
 
-  // NaN must never be inside a range.
+  // Checks that NaN is not inside a range.
   test("rejects NaN", () => {
     expect(inRange(NaN, 1, 5)).toBe(false);
   });

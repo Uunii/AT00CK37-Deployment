@@ -1,12 +1,10 @@
 // Unit tests for isEmail() in src/validation/emailValidationUtils.js.
-// DingDong checks the email address at sign-up, login and password reset,
-// so a wrong answer here either blocks real users or lets broken addresses in.
 
 import { describe, test, expect } from "@jest/globals";
 import { isEmail } from "../../src/validation/emailValidationUtils.js";
 
 describe("isEmail", () => {
-  // Normal addresses that a DingDong user could sign up with.
+  // Checks that valid email addresses are accepted.
   test.each([
     "liisa@dingdong.test",
     "pekka.nieminen@example.com",
@@ -17,7 +15,7 @@ describe("isEmail", () => {
     expect(isEmail(email)).toBe(true);
   });
 
-  // Addresses that are missing a required part.
+  // Checks that addresses missing a required part are rejected.
   test.each([
     ["no @ symbol", "liisa.dingdong.test"],
     ["nothing before @", "@dingdong.test"],
@@ -28,7 +26,7 @@ describe("isEmail", () => {
     expect(isEmail(email)).toBe(false);
   });
 
-  // Typing mistakes that users make in sign-up forms.
+  // Checks that addresses with typing mistakes are rejected.
   test.each([
     ["two @ symbols", "liisa@@dingdong.test"],
     ["a space inside", "liisa makinen@dingdong.test"],
@@ -37,7 +35,7 @@ describe("isEmail", () => {
     expect(isEmail(email)).toBe(false);
   });
 
-  // Empty input and input that is only whitespace.
+  // Checks that empty and whitespace-only input is rejected.
   test("rejects an empty string", () => {
     expect(isEmail("")).toBe(false);
   });
@@ -46,7 +44,7 @@ describe("isEmail", () => {
     expect(isEmail("   ")).toBe(false);
   });
 
-  // The function must return a real boolean, because DingDong compares the result with true/false.
+  // Checks that the result is a boolean.
   test("always returns a boolean", () => {
     expect(typeof isEmail("liisa@dingdong.test")).toBe("boolean");
     expect(typeof isEmail("not-an-email")).toBe("boolean");

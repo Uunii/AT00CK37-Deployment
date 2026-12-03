@@ -1,12 +1,10 @@
 // Unit tests for hasMinimumLength() and hasNumber() in src/validation/passwordValidationUtils.js.
-// DingDong requires a password of at least 8 characters that contains a number
-// (the seed accounts use "Seed1234!"), at sign-up and when the password is reset.
 
 import { describe, test, expect } from "@jest/globals";
 import { hasMinimumLength, hasNumber } from "../../src/validation/passwordValidationUtils.js";
 
 describe("hasMinimumLength", () => {
-  // Exactly the minimum length must be accepted: "at least 8" includes 8.
+  // Checks that a password of exactly the minimum length is accepted.
   test("accepts a password that is exactly the minimum length", () => {
     expect(hasMinimumLength("Seed1234", 8)).toBe(true);
   });
@@ -24,7 +22,7 @@ describe("hasMinimumLength", () => {
     expect(hasMinimumLength("", 8)).toBe(false);
   });
 
-  // Edge values of the length parameter.
+  // Checks minimum lengths of 0 and 1.
   test("accepts an empty string when the minimum is 0", () => {
     expect(hasMinimumLength("", 0)).toBe(true);
   });
@@ -34,12 +32,12 @@ describe("hasMinimumLength", () => {
     expect(hasMinimumLength("", 1)).toBe(false);
   });
 
-  // Spaces and special characters count as characters.
+  // Checks that spaces and special characters are counted.
   test("counts spaces and special characters", () => {
     expect(hasMinimumLength("a b c d!", 8)).toBe(true);
   });
 
-  // Finnish and Swedish letters (the app is in fi/sv/en) count as one character each.
+  // Checks that letters like ä, ö and å are counted as one character.
   test("counts letters like ä, ö and å as one character", () => {
     expect(hasMinimumLength("äöåäöåäö", 8)).toBe(true);
   });
@@ -69,13 +67,12 @@ describe("hasNumber", () => {
     expect(hasNumber(password)).toBe(false);
   });
 
-  // Number words are not digits.
+  // Checks that a written number word is not counted as a digit.
   test("does not count a written number word as a digit", () => {
     expect(hasNumber("onetwothree")).toBe(false);
   });
 
-  // The result is used in "if (!hasNumber(pw))", so it must be true or false,
-  // not a match array or null.
+  // Checks that the result is a boolean.
   test("returns a boolean, not a match result", () => {
     expect(typeof hasNumber("Seed1234!")).toBe("boolean");
     expect(typeof hasNumber("Password!")).toBe("boolean");
