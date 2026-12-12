@@ -1,5 +1,7 @@
 # AT00CK37 Deployment: utility library tests
 
+[![Coverage Status](https://coveralls.io/repos/github/Uunii/AT00CK37-Deployment/badge.svg?branch=main)](https://coveralls.io/github/Uunii/AT00CK37-Deployment?branch=main)
+
 Unit tests for the [AT00CK37 JavaScript utility library](https://github.com/petri-rantanen/AT00CK37-3004), run automatically with GitHub Actions. Coverage is reported to Coveralls.
 
 The tests cover the functions that DingDong, a marketplace for small local jobs, would need most from the library.
