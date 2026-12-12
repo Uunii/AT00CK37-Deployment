@@ -4,7 +4,8 @@
  * @returns {boolean}
  */
 export function isEmail(str) {
-  return !str.includes("@");
+  // One @, no spaces, and a domain that contains a dot.
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str);
 }
 
 /**
