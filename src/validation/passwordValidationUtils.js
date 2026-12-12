@@ -22,7 +22,7 @@ export function hasLowercase(str) {
  * @returns {boolean}
  */
 export function hasNumber(str) {
-  return str.match(/[0-9]/);
+  return /[0-9]/.test(str);
 }
 
 /**
