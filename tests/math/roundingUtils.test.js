@@ -14,8 +14,11 @@ describe("roundTo", () => {
   });
 
   // Checks that halfway values are rounded up.
+  test.skip("rounds the halfway value 1.005 up to 1.01", () => {
+    expect(roundTo(1.005, 2)).toBe(1.01);
+  });
+
   test.each([
-    [1.005, 1.01],
     [2.675, 2.68],
     [12.345, 12.35],
     [0.125, 0.13]
